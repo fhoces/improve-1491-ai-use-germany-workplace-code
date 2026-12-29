@@ -1,0 +1,25 @@
+{
+ "rows_in_file": 9835,
+ "rows_in_sample": 9410,
+ "rows_in_base": 9373,
+ "sum_of_weights_in_base": 27552385.78189578,
+ "share_any_ai_use": 0.566984920261244,
+ "share_never": 0.43301507973875586,
+ "share_rarely_sometimes": 0.37899761362452133,
+ "share_often_always": 0.18798730663672264,
+ "settings": {
+  "SAMPLE": "fully_usable",
+  "USE_SOURCE": "applications",
+  "NEVER_CODE": 0,
+  "MAX_CODE": 4,
+  "FREQUENT_CODES": [
+   3,
+   4
+  ],
+  "MISSING": "drop_if_all_missing",
+  "WEIGHT": "file_trimmed",
+  "TRIM_PCTL": 99,
+  "TRIM_RESCALE": true,
+  "AGGREGATION": "max"
+ }
+}

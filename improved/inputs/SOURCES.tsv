@@ -1,0 +1,4 @@
+file	public_address	date	sha256
+inputs/docs/fdz-dr-04-23-en.pdf	https://doku.iab.de/fdz/reporte/2023/DR_04-23_EN.pdf	2026-12-29	0a21faa59e1737254f05d5ac3e59898a691b3bc0ad235ad8ad124399521fde85
+inputs/fake/respondents.csv	made-up, written by code/make_fake.py (seed 20261229)	2026-12-29	d4951e6c1c1719ab7a1b4517a7a82575efc4140ba48ba696b1bf8b29e1b19efd
+paper (not copied here)	https://www.zew.de/fileadmin/FTP/dp/dp26001.pdf	2026-12-23	0d879405fd32903ef6cbdce1af2c850329a75fd9ccd2becbd70fd4bbca953c45

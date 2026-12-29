@@ -1,0 +1,65 @@
+Frozen note, study 1491: "Low Barriers, High Stakes: Formal and Informal Diffusion of AI in the Workplace"
+(Arntz, Baum, Brüll, Dorau, Hartwig, Matthes, Meyer, Schlenker, Tisch and Wischniewski), ZEW Discussion Paper 26-001, 8 January 2026.
+Clock (command date, pasted): Tue Dec 29 02:29:26 PST 2026
+
+MAIN NUMBER
+64 percent of employees in Germany use AI tools at work (2024). Abstract (p. 1); text p. 9 ("64 percent of employees report using an
+AI-based application at least occasionally in 2024 and are therefore classified as AI users"); Figure 1 p. 9 (Never 35.65%, so 64.35%
+use); Table 2 p. 13, "Any AI use: Uses at least one AI tool at work (0/1)", weighted mean 0.644.
+Side number: "only 20 percent use them frequently" (abstract); Figure 1 Often/Always 19.59% (p. 9).
+
+ROUTE
+Gate: the answers are DiWaBe 2.0 (2024, BAuA, BIBB, IAB, ZEW). Not public. The 2019 wave is at the IAB research data centre (FDZ),
+on-site use and remote execution only, after an application (fdz.iab.de page of DIWABE wave 01, read 29 Dec 2026). The 2024 wave is not
+listed there. So route 3: code of ours from the paper, tested on made-up files. Level 4 at most, mark "our code, never run on the authors' data".
+The step from answers to the 64 percent is described: a person is a user if any reported AI-use frequency is above "never" (p. 5, p. 9,
+Table 2), weighted with the trimmed post-stratification weight (p. 5 to 6). Any monotone aggregation of the application items gives the
+same user indicator, so the unprinted aggregation rule does not touch the 64. It does decide the 20 (side number).
+
+MATCH RULE (in these words)
+Within 4 percent in levels and the same direction; AND, when the number has one or two digits or the band would also pass a wrong variant
+or "no effect", it must round to the printed digits. Both conditions hold together. Here no run on the authors' data is possible, so no
+match can be claimed; the rule applies only to the consistency check on printed values in test/.
+
+INPUTS
+- Real: the DiWaBe 2.0 respondent file (not obtained; FDZ-IAB or the survey team).
+- Used: made-up respondent files written by code/make_fake.py (9,835 rows, 425 not fully usable), shaped as the paper describes
+  (strata skill x age x firm size, 3 levels each; six application items on a 0-4 scale; an overall item; a raw and a trimmed
+  post-stratification weight; negative codes for missing answers, as IAB survey files use). No printed target is in the generator.
+- Read for the layout: FDZ-Datenreport 04/2023 (data report of the 2019 wave, doku.iab.de, CC BY-SA). It gives variable naming
+  (e.g. AP_Auto_3) and the weighting steps, not the 2024 names, not missing codes, not the weight variable names.
+- Not read: the BAuA methods report F2573-2 (Arntz et al. 2025, DOI 10.21934/baua:bericht20250319); baua.de refuses the script.
+
+OPEN CHOICES (switches in code/settings.json; default first, with reason)
+1. SAMPLE: "fully_usable" (9,410). p. 5: "9,410 interviews were fully usable for analysis". Alternative "all_completed" (9,835, the N of
+   Table A.1). The test for "fully usable" is not printed: the code reads a flag column from the file.
+2. USE_SOURCE: "applications" = any of the six application items above never. p. 5 (frequency asked by application type, then aggregated)
+   and Table 2 ("uses at least one AI tool"). Alternative "overall_item": the one question named in the title of Figure 1 ("How often
+   do you work with AI-supported computer programs?").
+3. NEVER_CODE = 0 on a 0-4 scale (Table 2: 0 = never, 4 = always). A file coded 1-5 sets it to 1.
+4. MISSING: negative codes are missing. Rule "drop_if_all_missing": a person with no valid answer on the use items leaves the base; a person
+   with at least one valid answer is classified on the valid ones. Not printed. Alternatives "missing_as_never", "drop_if_any_missing".
+5. WEIGHT: "file_trimmed": the trimmed post-stratification weight as delivered in the file (p. 5 to 6, notes of Figures 1 and 2).
+   Alternatives "trim_here" (cap the raw weight at its 99th percentile on the sample used, then rescale to the raw total; whether the
+   authors rescale is not printed) and "none" (diagnostic).
+6. AGGREGATION (side number only): "max" over the six items, frequent = max in {often, always}. Not printed (p. 5: "aggregated").
+   Alternatives "mean_rounded", "overall_item".
+
+TESTS THAT MUST FAIL (planted errors, each must make the truth check fail on the made-up file)
+a. wrong filter: all 9,835 rows instead of the usable ones;
+b. wrong weight: unweighted, and the untrimmed raw weight;
+c. wrong threshold: "rarely" counted as non-use;
+d. missing codes (negative) counted as use, i.e. any value other than 0 is use.
+Truth for the made-up file comes from the generator's own latent use status and weight, not from the item columns.
+Small hand-made file (12 rows) with the share computed by hand in the test.
+Consistency test on printed values only (test/): 100 - 35.65 = 64.35, rounds to 64, within 4 percent of 0.644 (Table 2).
+
+WHAT I HAD SEEN BEFORE THIS NOTE
+The paper's printed numbers (64, 0.644, Figure 1 shares, 20 / 19.59), and the wiki page and score line. No result of any code.
+
+ADDED Tue Dec 29 02:31:57 PST 2026 (after the first run on the made-up file; no real result exists):
+- The alternative AGGREGATION "mean_rounded" is defined as the rounded mean over the applications used (items above never). The first
+  version averaged all six items including zeros and gave an implausible 0.2 percent for the side share on the made-up file. Diagnostic
+  alternative only; the default "max" is unchanged.
+- Planted error d was first written as "keep negative codes as values"; that equals "missing as never", not "missing as use". It is now
+  "any answer other than never counts as use" (negative codes included), which is the error the note describes.

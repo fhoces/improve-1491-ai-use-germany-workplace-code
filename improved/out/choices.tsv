@@ -1,0 +1,11 @@
+switch	default	alternatives	place_in_paper
+SAMPLE	"""fully_usable"""	fully_usable|all_completed	p. 5: 9,835 completed, 9,410 fully usable; the test for usable is not printed
+USE_SOURCE	"""applications"""	applications|overall_item	p. 5 (six application types, aggregated) and Table 2 ('uses at least one AI tool'); Figure 1 names one question
+NEVER_CODE	0		Table 2: 0 = never, 4 = always
+MAX_CODE	4		Table 2: 0 = never, 4 = always; every code outside NEVER_CODE..MAX_CODE and every blank is missing (the missing codes are not printed; negative codes are a guess from the custom of IAB files)
+FREQUENT_CODES	[3, 4]		p. 9 and Figure 1: often or always
+MISSING	"""drop_if_all_missing"""	drop_if_all_missing|missing_as_never|drop_if_any_missing	not printed
+WEIGHT	"""file_trimmed"""	file_trimmed|trim_here|raw|none	p. 5 to 6: two-stage post-stratification weight trimmed at the 99th percentile; notes of Figures 1 and 2
+TRIM_PCTL	99		p. 6: 99th percentile; the rows over which the percentile is taken are not printed (trim_here uses the SAMPLE rows, before the MISSING rule)
+TRIM_RESCALE	true		not printed
+AGGREGATION	"""max"""	max|mean_rounded|overall_item	p. 5: frequencies 'are then aggregated'; rule not printed (side number only)

@@ -1,0 +1,28 @@
+{
+  "_note": "Every open choice of the paper is a switch here. Places refer to ZEW Discussion Paper 26-001 (January 2026). Column names are those of our made-up files; set them to the names of the real DiWaBe 2.0 file.",
+  "columns": {
+    "id": "rid",
+    "usable_flag": "usable",
+    "app_items": ["KI_Anw_1", "KI_Anw_2", "KI_Anw_3", "KI_Anw_4", "KI_Anw_5", "KI_Anw_6"],
+    "overall_item": "KI_Haeuf",
+    "weight_trimmed": "w_ps_trim",
+    "weight_raw": "w_ps"
+  },
+  "SAMPLE": "fully_usable",
+  "_SAMPLE": "fully_usable: rows with usable_flag == 1 (p. 5, '9,410 interviews were fully usable for analysis'); all_completed: every row (Table A.1, N = 9,835).",
+  "USE_SOURCE": "applications",
+  "_USE_SOURCE": "applications: any of the six application items above never (p. 5; Table 2 'Uses at least one AI tool at work'); overall_item: the single question named in the title of Figure 1.",
+  "NEVER_CODE": 0,
+  "MAX_CODE": 4,
+  "_SCALE": "Table 2: intensity 0 = never to 4 = always. Codes outside NEVER_CODE..MAX_CODE are missing.",
+  "FREQUENT_CODES": [3, 4],
+  "_FREQUENT_CODES": "often and always (p. 9, Figure 1 'Often/Always').",
+  "MISSING": "drop_if_all_missing",
+  "_MISSING": "Not printed. drop_if_all_missing: a person with no valid answer on the use items leaves the base. Alternatives: missing_as_never, drop_if_any_missing.",
+  "WEIGHT": "file_trimmed",
+  "_WEIGHT": "file_trimmed: the trimmed post-stratification weight of the file (p. 5 to 6, notes of Figures 1 and 2). trim_here: cap the raw weight at its TRIM_PCTL percentile on the sample used, rescale to the raw total if TRIM_RESCALE. none: unweighted (diagnostic).",
+  "TRIM_PCTL": 99,
+  "TRIM_RESCALE": true,
+  "AGGREGATION": "max",
+  "_AGGREGATION": "Side number (20 percent) only. Not printed (p. 5: frequencies 'are then aggregated'). max: highest frequency over the six items; mean_rounded: rounded mean over the applications used (items above never); overall_item: the Figure 1 question."
+}

@@ -1,0 +1,15 @@
+switch	value	default	rows_in_base	share_any_ai_use	share_often_always
+SAMPLE	fully_usable	True	9373	0.566985	0.187987
+SAMPLE	all_completed	False	9798	0.571398	0.190421
+USE_SOURCE	applications	True	9373	0.566985	0.187987
+USE_SOURCE	overall_item	False	9211	0.56619	0.187837
+MISSING	drop_if_all_missing	True	9373	0.566985	0.187987
+MISSING	missing_as_never	False	9410	0.562008	0.186337
+MISSING	drop_if_any_missing	False	7921	0.58938	0.198065
+WEIGHT	file_trimmed	True	9373	0.566985	0.187987
+WEIGHT	trim_here	False	9373	0.566853	0.187902
+WEIGHT	raw	False	9373	0.549246	0.18112
+WEIGHT	none	False	9373	0.684306	0.232903
+AGGREGATION	max	True	9373	0.566985	0.187987
+AGGREGATION	mean_rounded	False	9373	0.566985	0.136575
+AGGREGATION	overall_item	False	9373	0.566985	0.186599
