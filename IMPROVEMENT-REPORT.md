@@ -5,8 +5,8 @@
 | Study | Low Barriers, High Stakes: Formal and Informal Diffusion of AI in the Workplace |
 | Authors | Arntz, Baum, Brüll, Dorau, Hartwig, Matthes, Meyer, Schlenker, Tisch and Wischniewski, 2026 |
 | Version used | ZEW Discussion Paper 26-001, 8 January 2026, https://www.zew.de/PU95932 |
-| Census score before | 3 of 7: method described in detail; no code or data published |
-| Census score after | 4 of 7: code written from the paper, tested on made-up respondent files; mark "our code, never run on the authors' data" |
+| Census score before | 2 of 6: method described in detail; no code or data published |
+| Census score after | 3 of 6: code written from the paper, tested on made-up respondent files; mark "our code, never run on the authors' data" |
 | Date | 29 December 2026 |
 | Done by | Opus 5.5, under the census project's improvement protocol |
 | Cost | 3.22 dollars at API list prices: 1.80 for the searches, the code and its checks and 1.42 for the second check and this repository |
